@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>JOKES — Friends</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--accent:#0b84ff;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:#07101a}
+header{background:linear-gradient(#fff,#f1f5fb);border-bottom:1px solid #e6eef8;position:sticky;top:0}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;padding:12px 16px}
+h1{margin:0;color:var(--accent);letter-spacing:1px}
+nav{margin-left:auto;display:flex;gap:8px}
+.nav{background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.nav.active{background:var(--accent);color:#fff}
+main{max-width:1100px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+.gallery-grid{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:12px}
+@media(max-width:880px){.gallery-grid{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#ddd;min-height:420px;border:1px solid #e6eefb}
+img.group{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.marker{position:absolute;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--accent),#0663d6);color:#fff;font-weight:700;transform:translate(-50%,-50%);cursor:pointer;z-index:30;border:3px solid rgba(255,255,255,0.95)}
+.info{position:absolute;min-width:200px;background:var(--card);border-radius:10px;padding:10px;box-shadow:0 14px 40px rgba(2,6,23,0.12);z-index:40;transform:translate(-50%,-120%)}
+.info h3{margin:0 0 6px;font-size:16px} .info p{margin:0;color:var(--muted);white-space:pre-wrap}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs img{width:100%;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid #e6eef8}
+.toolbar{display:flex;gap:8px;align-items:center}
+.btn{padding:8px 10px;border-radius:8px;border:1px solid #e6eef8;background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border:0}
+.small{font-size:13px;color:var(--muted)}
+footer{max-width:1100px;margin:18px auto;padding:12px 16px;color:var(--muted);font-size:13px}
+
+#gauntletBtn{
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 70px;
+  cursor: pointer;
+  z-index: 9999;
+  transition: transform .2s;
+  filter: drop-shadow(0 0 10px rgba(255,215,0,0.8));
+}
+#gauntletBtn:hover{
+  transform: scale(1.08);
+}
+
+/* Dust animation */
+@keyframes dust {
+  0%   { opacity:1; transform:translate(0,0) rotate(0); filter:blur(0); }
+  30%  { opacity:.8; transform:translate(10px,-10px) rotate(15deg); }
+  60%  { opacity:.4; transform:translate(-20px,20px) rotate(35deg); filter:blur(2px); }
+  100% { opacity:0; transform:translate(40px,-40px) rotate(55deg); filter:blur(4px); }
+}
+.snap-dust{
+  display:inline-block;
+  animation: dust 1.4s forwards ease-out;
+}
+
+
+
+</style>
+</head>
+<body>
+   
+
+<header><div class="topbar"><h1>JOKES</h1>
+<nav><button class="nav active" data-target="home">Home</button><button class="nav" data-target="gallery">Gallery</button><button class="nav" data-target="about">About Us</button></nav>
+</div></header>
+
+<main>
+<section id="home" class="card" data-view>
+  <h2 style="margin:0 0 8px">Welcome</h2>
+ <h4> <p>jokes is a group of five close friends who share a strong bond and enjoy spending time together. They are known for their fun-loving nature, sense of humor, and unwavering support for one another. Whether it's going on adventures, celebrating special occasions, or simply hanging out, jokes always find a way to make each moment memorable and filled with laughter.</p></h4>
+ <h3><p  >Unexpected Friendship Lifetime Memories... </p></h3>
+<img src="group-photo.jpg" />
+</section>
+
+<section id="gallery" class="card" data-view hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">Gallery</h2>
+  </div>
+  <div class="gallery-grid">
+    <div>
+      <div id="stage" class="stage">
+        <img id="main" class="group" src="group-photo.jpg" alt="Group photo">
+      </div>
+    </div>
+    <aside class="card" style="padding:12px">
+      <h3 style="margin:0 0 8px">Photos</h3>
+      <div class="thumbs">
+        <img src="3.jpeg" data-src="3.jpeg" alt="Main"/>
+        <img src="1.jpeg" alt="Alt1"/>
+        <img src="2.jpeg" alt="Alt2"/>
+      </div>
+      <div style="margin-top:12px"><button id="dl" class="btn">Download Photo</button></div>
+    </aside>
+  </div>
+</section>
+
+<section id="about" class="card" data-view hidden>
+  <h2 style="margin:0 0 8px">About Us</h2>
+  <p class="small">We laugh, meet, and make memories together.</p><br>
+  <div style="margin-top:8px">
+  <strong>Akshaya</strong><div class="small">Known as Lady Super Star </div><br>
+  <strong>Harshana</strong><div class="small">Chutti Kolandhai  </div><br>
+  <strong>Rahul</strong><div class="small">T H A L A P T H Y</div><br>
+  <strong>Denzil</strong><div class="small">HE WILL RULE THE INDIAN CHINIMA</div><br>
+  <strong>Shiva kumar</strong><div class="small">Always My Friends Favorite</div><br>
+</div>
+</section>
+</main>
+ <body>
+    <img id="gauntletBtn"
+         src="pngwing.png"
+         alt="snap">
+
+
+<footer>Made with ♥ by our JOKES.</footer>
+
+<script>
+const nav=document.querySelectorAll('.nav'),views=document.querySelectorAll('[data-view]');
+nav.forEach(b=>b.addEventListener('click',()=>{nav.forEach(n=>n.classList.remove('active'));b.classList.add('active');views.forEach(v=>v.hidden=v.id!==b.dataset.target); if(b.dataset.target==='gallery') place();}));
+const stage=document.getElementById('stage'),mainImg=document.getElementById('main'),toggle=document.getElementById('toggle'),dl=document.getElementById('dl');
+let show=false,popup=null;
+function clear(){stage.querySelectorAll('.marker,.info').forEach(n=>n.remove());popup=null;}
+function place(){clear(); if(!show) return; people.forEach((p,i)=>{const m=document.createElement('button');m.className='marker';m.innerText=i+1;m.style.left=p.x+'%';m.style.top=p.y+'%';m.onclick=e=>{e.stopPropagation();openInfo(p,m)};stage.appendChild(m);});}
+function openInfo(person,marker){if(popup) popup.remove(); const d=document.createElement('div');d.className='info';d.innerHTML=`<button style="float:right;border:0;background:transparent;font-size:18px;cursor:pointer">&times;</button><h3>${esc(person.name)}</h3><p>${esc(person.desc).replace(/\n/g,'<br>')}</p>`; const s=stage.getBoundingClientRect(),m=marker.getBoundingClientRect(); const center=((m.left+m.width/2)-s.left)/s.width*100,top=((m.top-s.top)/s.height*100); d.style.left=center+'%'; d.style.top=(top>25?top:top+12)+'%'; d.querySelector('button').onclick=()=>{d.remove();popup=null}; stage.appendChild(d); popup=d;}
+document.addEventListener('click',e=>{ if(popup && !stage.contains(e.target)){popup.remove();popup=null;}});
+document.querySelectorAll('.thumbs img').forEach(t=>t.addEventListener('click',()=>{mainImg.src=t.dataset.src||t.src; mainImg.addEventListener('load',place,{once:true});}));
+if(mainImg.complete && mainImg.naturalWidth) place(); else mainImg.addEventListener('load',()=>place());
+dl.addEventListener('click',()=>{const a=document.createElement('a');a.href=mainImg.src;a.download='group-photo.jpg';document.body.appendChild(a);a.click();a.remove();});
+function esc(s){return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');}
+</script>
+<!-- Thanos Gauntlet Button -->
+
+<script>
+document.getElementById("gauntletBtn").onclick = function(){
+
+  const body = document.body;
+  this.style.pointerEvents = "none";  // disable double-click
+
+  const elements = [...body.querySelectorAll("*:not(#gauntletBtn)")];
+
+  elements.forEach(el=>{
+    if(el.children.length===0 && el.textContent.trim() !== ""){
+      const chars = el.textContent.split("");
+      el.textContent = "";
+      chars.forEach((c,i)=>{
+        const span = document.createElement("span");
+        span.textContent = c;
+        span.classList.add("snap-dust");
+        span.style.animationDelay = (i * 15) + "ms";
+        el.appendChild(span);
+      });
+    }
+  });
+
+  setTimeout(()=>{
+    elements.forEach(el=>{
+      el.style.transition = "opacity 1.2s";
+      el.style.opacity = "0";
+    });
+  },800);
+
+  setTimeout(()=>{
+    body.innerHTML = `
+      <h1 style="text-align:center; margin-top:60px; font-family:sans-serif; color:#555;">
+      </h1>`;
+  },2500);
+};
+</script>
+
+
+</body>
+</html>
